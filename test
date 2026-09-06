@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EBiDAN 記憶翻牌遊戲</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', 'Noto Sans JP', sans-serif;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%);
+        }
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-white flex flex-col items-center justify-between p-4 selection:bg-pink-500 selection:text-white">
+
+    <!-- Header -->
+    <header class="w-full max-w-4xl text-center py-4">
+        <h1 class="text-3xl md:text-4xl font-extrabold tracking-wider bg-gradient-to-r from-pink-400 via-purple-300 to-indigo-300 bg-clip-text text-transparent drop-shadow-lg">
+            ✨ EBiDAN 記憶翻牌大挑戰 ✨
+        </h1>
+        <p class="text-sm md:text-base text-purple-200 mt-2">
+            測試你的記憶力！找出所有 EBiDAN 成員的配對吧！
+        </p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="w-full max-w-3xl flex flex-col items-center my-auto">
+        
+        <!-- Game Status Dashboard -->
+        <div class="flex flex-wrap justify-center gap-4 mb-6 w-full px-4">
+            <div class="bg-white/10 backdrop-blur-md px-6 py-2 rounded-full border border-white/20 flex items-center gap-2 shadow-lg">
+                <span class="text-pink-300 font-semibold">時間:</span>
+                <span id="timer" class="font-mono text-xl font-bold">00:00</span>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md px-6 py-2 rounded-full border border-white/20 flex items-center gap-2 shadow-lg">
+                <span class="text-purple-300 font-semibold">步數:</span>
+                <span id="moves" class="font-mono text-xl font-bold">0</span>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md px-6 py-2 rounded-full border border-white/20 flex items-center gap-2 shadow-lg">
+                <span class="text-indigo-300 font-semibold">已配對:</span>
+                <span id="matches" class="font-mono text-xl font-bold">0 / 6</span>
+            </div>
+        </div>
+
+        <!-- Difficulty Selector / Controls -->
+        <div class="mb-6 flex gap-3">
+            <button onclick="startGame()" class="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-bold px-6 py-2.5 rounded-full shadow-lg transition-all transform hover:scale-105 active:scale-95 border border-pink-400/30">
+                重新開始 / 新遊戲
+            </button>
+        </div>
+
+        <!-- Game Grid Container -->
+        <div id="game-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-3 md:gap-4 w-full max-w-2xl px-2">
+            <!-- 牌組會透過 JavaScript 動態生成 -->
+        </div>
+
+    </main>
+
+    <!-- Victory Modal (Hidden by default) -->
+    <div id="victory-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-gradient-to-br from-indigo-900 to-purple-900 border border-purple-500/50 p-8 rounded-3xl max-w-md w-full text-center shadow-2xl transform scale-95 transition-all">
+            <div class="text-5xl mb-3">🎉</div>
+            <h2 class="text-2xl md:text-3xl font-bold text-pink-300 mb-2">恭喜通關！</h2>
+            <p class="text-purple-200 mb-6">你成功找出了所有的 EBiDAN 成員！</p>
+            <div class="bg-white/10 rounded-2xl p-4 mb-6 space-y-2">
+                <div class="flex justify-between">
+                    <span class="text-gray-300">總花費時間：</span>
+                    <span id="final-time" class="font-bold text-pink-300 font-mono">00:00</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-300">總翻牌步數：</span>
+                    <span id="final-moves" class="font-bold text-purple-300 font-mono">0</span>
+                </div>
+            </div>
+            <button onclick="closeModalAndRestart()" class="w-full bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-bold py-3 rounded-xl shadow-lg transition-all">
+                再玩一次
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="w-full text-center py-4 text-xs text-purple-300/60">
+        EBiDAN Memory Matching Game &copy; 2026
+    </footer>
+
+    <!-- Game Logic JavaScript -->
+    <script>
+        const ebidanMembers = [
+            { name: "超特急 (Bullet Train)", group: "超特急", img: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=300&auto=format&fit=crop&q=80" },
+            { name: "DISH//", group: "DISH//", img: "https://images.unsplash.com/photo-1465847899084-d164df4dedc6?w=300&auto=format&fit=crop&q=80" },
+            { name: "M!LK", group: "M!LK", img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300&auto=format&fit=crop&q=80" },
+            { name: "SUPER★DRAGON", group: "スパドラ", img: "https://images.unsplash.com/photo-1526478806334-5fd488fcaabc?w=300&auto=format&fit=crop&q=80" },
+            { name: "さくらしめじ", group: "さくらしめじ", img: "https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?w=300&auto=format&fit=crop&q=80" },
+            { name: "ONE N' ONLY", group: "ワンエン", img: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=300&auto=format&fit=crop&q=80" },
+            { name: "原因は自分にある。", group: "ゲンジブ", img: "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=300&auto=format&fit=crop&q=80" },
+            { name: "BUDDiiS", group: "BUDDiiS", img: "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=300&auto=format&fit=crop&q=80" },
+            { name: "ICEx", group: "ICEx", img: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=300&auto=format&fit=crop&q=80" },
+            { name: "Lienel", group: "Lienel", img: "https://images.unsplash.com/photo-1513151233558-d860c5398176?w=300&auto=format&fit=crop&q=80" }
+        ];
+
+        let cards = [];
+        let flippedCards = [];
+        let matchedCount = 0;
+        let moves = 0;
+        let timer = 0;
+        let timerInterval = null;
+        let isLocked = false;
+        const totalPairs = 6;
+
+        function startGame() {
+            clearInterval(timerInterval);
+            timer = 0;
+            moves = 0;
+            matchedCount = 0;
+            flippedCards = [];
+            isLocked = false;
+            
+            document.getElementById('timer').textContent = "00:00";
+            document.getElementById('moves').textContent = "0";
+            document.getElementById('matches').textContent = `0 / ${totalPairs}`;
+            document.getElementById('victory-modal').classList.add('hidden');
+            document.getElementById('victory-modal').classList.remove('flex');
+
+            let shuffledPool = [...ebidanMembers].sort(() => 0.5 - Math.random());
+            let selectedMembers = shuffledPool.slice(0, totalPairs);
+
+            cards = [];
+            selectedMembers.forEach((member, index) => {
+                cards.push({ id: index, name: member.name, group: member.group, img: member.img });
+                cards.push({ id: index, name: member.name, group: member.group, img: member.img });
+            });
+
+            cards.sort(() => 0.5 - Math.random());
+
+            renderGrid();
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById('game-grid');
+            grid.innerHTML = '';
+
+            cards.forEach((card, index) => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'aspect-[3/4] perspective-1000 cursor-pointer transition-all duration-300';
+                cardElement.dataset.index = index;
+                cardElement.dataset.id = card.id;
+
+                cardElement.innerHTML = `
+                    <div class="card-inner relative w-full h-full duration-500 transform-style-3d rounded-2xl shadow-xl">
+                        <!-- 卡片背面 -->
+                        <div class="card-back absolute inset-0 w-full h-full bg-gradient-to-br from-purple-800 to-indigo-900 border-2 border-purple-400/30 rounded-2xl flex flex-col items-center justify-center backface-hidden shadow-inner group hover:border-pink-400 transition-colors">
+                            <span class="text-3xl group-hover:scale-125 transition-transform">✨</span>
+                            <span class="text-xs text-purple-200 mt-1 font-semibold tracking-widest">EBiDAN</span>
+                        </div>
+                        <!-- 卡片正面 -->
+                        <div class="card-front absolute inset-0 w-full h-full bg-white rounded-2xl overflow-hidden backface-hidden rotate-y-180 border-2 border-pink-400 flex flex-col">
+                            <div class="w-full h-3/4 relative bg-gray-900 overflow-hidden">
+                                <img src="${card.img}" alt="${card.name}" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=300&auto=format&fit=crop&q=80'">
+                            </div>
+                            <div class="w-full h-1/4 bg-slate-900 text-white flex flex-col items-center justify-center p-1">
+                                <span class="text-[10px] text-pink-400 font-bold uppercase tracking-wider">${card.group}</span>
+                                <span class="text-xs font-bold truncate w-full text-center px-1">${card.name}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                cardElement.addEventListener('click', () => flipCard(cardElement, card));
+                grid.appendChild(cardElement);
+            });
+        }
+
+        function startTimerIfNeeded() {
+            if (!timerInterval) {
+                timerInterval = setInterval(() => {
+                    timer++;
+                    let mins = Math.floor(timer / 60).toString().padStart(2, '0');
+                    let secs = (timer % 60).toString().padStart(2, '0');
+                    document.getElementById('timer').textContent = `${mins}:${secs}`;
+                }, 1000);
+            }
+        }
+
+        function flipCard(element, cardData) {
+            if (isLocked) return;
+            if (element.classList.contains('flipped') || element.classList.contains('matched')) return;
+            if (flippedCards.length === 1 && flippedCards[0].element === element) return;
+
+            startTimerIfNeeded();
+
+            element.classList.add('flipped');
+            const inner = element.querySelector('.card-inner');
+            inner.style.transform = 'rotateY(180deg)';
+
+            flippedCards.push({ element, cardData });
+
+            if (flippedCards.length === 2) {
+                moves++;
+                document.getElementById('moves').textContent = moves;
+                checkForMatch();
+            }
+        }
+
+        function checkForMatch() {
+            const [card1, card2] = flippedCards;
+
+            if (card1.cardData.id === card2.cardData.id) {
+                matchedCount++;
+                document.getElementById('matches').textContent = `${matchedCount} / ${totalPairs}`;
+                
+                // 標記為已配對，並在短暫延遲後加入消失動畫效果
+                card1.element.classList.add('matched');
+                card2.element.classList.add('matched');
+
+                setTimeout(() => {
+                    card1.element.style.opacity = '0';
+                    card1.element.style.transform = 'scale(0.8)';
+                    card1.element.style.pointerEvents = 'none';
+
+                    card2.element.style.opacity = '0';
+                    card2.element.style.transform = 'scale(0.8)';
+                    card2.element.style.pointerEvents = 'none';
+                }, 400);
+
+                flippedCards = [];
+
+                if (matchedCount === totalPairs) {
+                    clearInterval(timerInterval);
+                    setTimeout(showVictoryModal, 800);
+                }
+            } else {
+                isLocked = true;
+                setTimeout(() => {
+                    card1.element.querySelector('.card-inner').style.transform = 'rotateY(0deg)';
+                    card2.element.querySelector('.card-inner').style.transform = 'rotateY(0deg)';
+                    card1.element.classList.remove('flipped');
+                    card2.element.classList.remove('flipped');
+                    flippedCards = [];
+                    isLocked = false;
+                }, 1000);
+            }
+        }
+
+        function showVictoryModal() {
+            let mins = Math.floor(timer / 60).toString().padStart(2, '0');
+            let secs = (timer % 60).toString().padStart(2, '0');
+            document.getElementById('final-time').textContent = `${mins}:${secs}`;
+            document.getElementById('final-moves').textContent = moves;
+            
+            const modal = document.getElementById('victory-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModalAndRestart() {
+            startGame();
+        }
+
+        window.onload = () => {
+            startGame();
+        };
+    </script>
+</body>
+</html>
