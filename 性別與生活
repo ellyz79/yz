@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>傳統習俗與性別｜互動導覽網頁</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              bg: '#FAF7F2',
+              card: '#FFFFFF',
+              ink: '#2C241E',
+              muted: '#6E6259',
+              accent: '#B84A39',
+              accentSoft: '#F6E5E2',
+              gold: '#C49A45',
+              goldSoft: '#F9F2E3',
+              border: '#E8DFD3'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #2C241E;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-card {
+      animation: fadeSlideUp 0.32s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-brand-accent selection:text-white">
+
+  <!-- ==================== 封面畫面 (Cover Screen) ==================== -->
+  <section id="cover-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-8 bg-brand-bg relative overflow-hidden">
+    <!-- 背景裝飾光暈 -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-brand-accent/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-brand-gold/15 blur-3xl"></div>
+
+    <div class="relative z-10 w-full max-w-2xl bg-white rounded-3xl border border-brand-border shadow-xl p-6 sm:p-10 text-center animate-card">
+      <!-- 課程與組別標籤 -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-accentSoft text-brand-accent text-xs sm:text-sm font-bold">
+        <span>性別與生活期末報告</span>
+        <span>•</span>
+        <span>相思樹組</span>
+      </div>
+
+      <!-- 主標題與副標 -->
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-brand-ink mt-5 leading-tight">
+        傳統習俗與性別
+      </h1>
+      <p class="text-sm sm:text-base text-brand-muted mt-3 max-w-lg mx-auto leading-relaxed">
+        從沿海漁村禁忌、日常稱謂、年節祭祖到宮廟石獅意象，一起走進六大生活場景，看見藏在傳統禮俗裡的性別視角。
+      </p>
+
+      <!-- 六大主題小預覽標籤 -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mt-6">
+        <span class="px-3 py-1 rounded-xl text-xs font-semibold bg-brand-bg text-brand-muted border border-brand-border">01 冷門習俗</span>
+        <span class="px-3 py-1 rounded-xl text-xs font-semibold bg-brand-bg text-brand-muted border border-brand-border">02 常見習俗</span>
+        <span class="px-3 py-1 rounded-xl text-xs font-semibold bg-brand-bg text-brand-muted border border-brand-border">03 傳統語言與俗諺</span>
+        <span class="px-3 py-1 rounded-xl text-xs font-semibold bg-brand-bg text-brand-muted border border-brand-border">04 過年與節慶習俗</span>
+        <span class="px-3 py-1 rounded-xl text-xs font-semibold bg-brand-bg text-brand-muted border border-brand-border">05 喪葬習俗</span>
+        <span class="px-3 py-1 rounded-xl text-xs font-semibold bg-brand-bg text-brand-muted border border-brand-border">06 宮廟意象</span>
+      </div>
+
+      <!-- 組員名單卡片區 -->
+      <div class="mt-7 pt-6 border-t border-brand-border text-left">
+        <p class="text-xs font-bold uppercase tracking-wider text-brand-muted text-center mb-3">
+          報告組員｜相思樹組
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="px-4 py-2.5 rounded-2xl bg-brand-bg border border-brand-border flex items-center justify-between">
+            <span class="text-xs text-brand-muted">ATA114135 台語二甲</span>
+            <span class="text-sm font-bold text-brand-ink">陳奕錚</span>
+          </div>
+          <div class="px-4 py-2.5 rounded-2xl bg-brand-bg border border-brand-border flex items-center justify-between">
+            <span class="text-xs text-brand-muted">ATA113124 台語三甲</span>
+            <span class="text-sm font-bold text-brand-ink">陳孟宏</span>
+          </div>
+          <div class="px-4 py-2.5 rounded-2xl bg-brand-bg border border-brand-border flex items-center justify-between">
+            <span class="text-xs text-brand-muted">ASO112110 區社四甲</span>
+            <span class="text-sm font-bold text-brand-ink">許書瑋</span>
+          </div>
+          <div class="px-4 py-2.5 rounded-2xl bg-brand-bg border border-brand-border flex items-center justify-between">
+            <span class="text-xs text-brand-muted">ADT113148 數位三甲</span>
+            <span class="text-sm font-bold text-brand-ink">蔣昆峪</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 進入導覽主按鈕 -->
+      <div class="mt-8">
+        <button
+          id="btn-start-explore"
+          type="button"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl text-base sm:text-lg font-black bg-brand-accent text-white shadow-lg shadow-brand-accent/25 hover:opacity-95 active:scale-[0.99] transition cursor-pointer"
+        >
+          <span>開始探索</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 導覽主畫面 (Main Guide App) ==================== -->
+  <div id="main-app" class="hidden min-h-screen flex-col">
+    <!-- 頂部導覽與進度追蹤列 -->
+    <header class="sticky top-0 z-30 bg-brand-bg/95 backdrop-blur-md border-b border-brand-border">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <button
+              id="btn-back-cover"
+              type="button"
+              title="回到封面"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-brand-ink border border-brand-border hover:bg-brand-goldSoft transition shadow-2xs"
+            >
+              <span>← 封面</span>
+            </button>
+            <span class="text-sm sm:text-base font-black text-brand-ink">
+              六大習俗導覽
+            </span>
+          </div>
+          <!-- 手機版探索進度膠囊 -->
+          <div class="sm:hidden flex items-center gap-2 bg-white px-3 py-1.5 rounded-full border border-brand-border shadow-sm">
+            <span class="text-xs text-brand-muted">已探索</span>
+            <span id="mobile-progress-text" class="text-xs font-bold text-brand-accent">0 / 17</span>
+          </div>
+        </div>
+
+        <!-- 桌機版探索進度條與總目錄按鈕 -->
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex items-center gap-3 bg-white px-4 py-2 rounded-2xl border border-brand-border shadow-sm">
+            <div class="text-right">
+              <p class="text-[11px] text-brand-muted leading-none">自主導覽進度</p>
+              <p id="desktop-progress-text" class="text-sm font-bold text-brand-ink mt-1">0 / 17 則已閱</p>
+            </div>
+            <div class="w-24 h-2.5 bg-brand-bg rounded-full overflow-hidden border border-brand-border">
+              <div id="desktop-progress-bar" class="h-full bg-brand-accent transition-all duration-300 rounded-full" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <button
+            id="btn-team-info"
+            type="button"
+            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-brand-ink border border-brand-border hover:bg-brand-goldSoft hover:border-brand-gold transition shadow-sm"
+          >
+            <svg class="w-4 h-4 text-brand-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+            </svg>
+            <span>總目錄</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 六大類別導覽分頁 (可橫向滑動) -->
+      <nav aria-label="習俗六大分類" class="max-w-5xl mx-auto px-4 sm:px-6 pb-3">
+        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+          <!-- 由 JS 動態產生六大分類按鈕 -->
+        </div>
+      </nav>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <!-- 當前分類簡介橫幅 -->
+      <section id="category-banner" class="bg-white rounded-3xl p-5 sm:p-7 border border-brand-border shadow-sm mb-6 sm:mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span id="banner-number" class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-brand-accent text-white font-black text-sm">
+                01
+              </span>
+              <h2 id="banner-title" class="text-xl sm:text-2xl font-bold text-brand-ink">
+                冷門習俗
+              </h2>
+            </div>
+            <p id="banner-desc" class="text-sm sm:text-base text-brand-muted mt-2 leading-relaxed">
+              從沿海漁業禁忌到新生兒丁酒儀式，看見隱藏在地方傳統背後的性別界線。
+            </p>
+          </div>
+          <div class="flex items-center gap-2 self-start sm:self-center shrink-0">
+            <span id="banner-count" class="px-3 py-1.5 rounded-xl bg-brand-bg text-brand-muted text-xs font-semibold border border-brand-border">
+              共 2 則內容
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 卡片網格列表 (模擬簡報頁面，點擊可展開詳細解說與反思) -->
+      <section id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        <!-- 由 JS 動態產生該分類下的所有內容卡片 -->
+      </section>
+    </main>
+
+    <!-- 底部簡易導覽切換列 -->
+    <footer class="border-t border-brand-border bg-white/80 mt-10">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+        <button
+          id="btn-prev-cat"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl text-sm font-semibold bg-brand-bg text-brand-ink border border-brand-border hover:bg-brand-goldSoft transition disabled:opacity-40 disabled:pointer-events-none"
+        >
+          <span>← 上一個主題</span>
+        </button>
+
+        <span id="footer-indicator" class="text-xs sm:text-sm font-medium text-brand-muted">
+          第 1 / 6 大類
+        </span>
+
+        <button
+          id="btn-next-cat"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl text-sm font-semibold bg-brand-accent text-white hover:opacity-95 transition shadow-sm disabled:opacity-40 disabled:pointer-events-none"
+        >
+          <span>下一個主題 →</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 單則習俗詳細解說彈窗 (模擬放大檢視該頁 PPT + 互動小反思) -->
+  <div
+    id="detail-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/50 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="bg-white w-full max-w-2xl max-h-[90vh] rounded-3xl shadow-2xl border border-brand-border overflow-hidden flex flex-col animate-card">
+      <!-- 彈窗頂部列 -->
+      <div class="px-5 sm:px-6 py-4 bg-brand-bg border-b border-brand-border flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span id="modal-cat-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-brand-accentSoft text-brand-accent">
+            01 冷門習俗
+          </span>
+          <span id="modal-read-badge" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            ✓ 已探索
+          </span>
+        </div>
+        <button
+          id="btn-close-modal"
+          type="button"
+          aria-label="關閉視窗"
+          class="p-2 rounded-xl text-brand-muted hover:text-brand-ink hover:bg-white transition"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 彈窗可捲動內容 -->
+      <div class="p-5 sm:p-7 overflow-y-auto space-y-5">
+        <!-- 視覺插畫 / 示意圖區 -->
+        <div id="modal-visual-box" class="w-full rounded-2xl overflow-hidden border border-brand-border bg-brand-bg">
+          <!-- 動態插入 SVG 圖解或圖片 -->
+        </div>
+
+        <div>
+          <h3 id="modal-title" class="text-xl sm:text-2xl font-black text-brand-ink leading-snug">
+            標題
+          </h3>
+          <p id="modal-subtitle" class="text-sm font-medium text-brand-accent mt-1">
+            副標題
+          </p>
+        </div>
+
+        <!-- 簡報核心解說 -->
+        <div class="bg-brand-bg/70 rounded-2xl p-4 sm:p-5 border border-brand-border space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-brand-muted">
+            習俗背景與簡報重點
+          </h4>
+          <p id="modal-body" class="text-sm sm:text-base text-brand-ink leading-relaxed">
+            內容說明
+          </p>
+          <p id="modal-source" class="text-xs text-brand-muted pt-1 border-t border-brand-border/70 hidden">
+            資料／圖片來源
+          </p>
+        </div>
+
+        <!-- 性別視角小思考 / 隨堂互動點 -->
+        <div class="bg-brand-goldSoft/80 rounded-2xl p-4 sm:p-5 border border-brand-gold/40 space-y-2.5">
+          <div class="flex items-center gap-2">
+            <span class="text-base">💡</span>
+            <h4 class="text-sm font-bold text-brand-ink">性別視角思考點</h4>
+          </div>
+          <p id="modal-reflection" class="text-sm text-brand-ink/90 leading-relaxed">
+            反思問題
+          </p>
+          <div class="pt-1 flex flex-wrap gap-2" id="modal-reaction-btns">
+            <button type="button" data-reaction="我也有聽過！" class="reaction-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-brand-border hover:border-brand-accent transition">
+              🙋 我也有聽過！
+            </button>
+            <button type="button" data-reaction="原來背後是這樣" class="reaction-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-brand-border hover:border-brand-accent transition">
+              😮 原來背後是這樣
+            </button>
+            <button type="button" data-reaction="值得重新思考" class="reaction-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-brand-border hover:border-brand-accent transition">
+              💭 值得重新思考
+            </button>
+          </div>
+          <p id="modal-reaction-feedback" class="text-xs font-semibold text-brand-accent hidden pt-1"></p>
+        </div>
+      </div>
+
+      <!-- 彈窗底部上下則切換 -->
+      <div class="px-5 sm:px-6 py-3.5 bg-brand-bg border-t border-brand-border flex items-center justify-between gap-2">
+        <button
+          id="btn-modal-prev"
+          type="button"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-brand-ink border border-brand-border hover:bg-brand-goldSoft transition disabled:opacity-40"
+        >
+          ← 上一頁
+        </button>
+        <button
+          id="btn-modal-done"
+          type="button"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-ink text-white hover:opacity-90 transition"
+        >
+          返回列表
+        </button>
+        <button
+          id="btn-modal-next"
+          type="button"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-accent text-white hover:opacity-95 transition disabled:opacity-40"
+        >
+          下一頁 →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 組員名單與總目錄彈窗 -->
+  <div
+    id="team-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-brand-border overflow-hidden animate-card">
+      <div class="px-6 py-4 bg-brand-bg border-b border-brand-border flex items-center justify-between">
+        <h3 class="text-lg font-black text-brand-ink">相思樹組｜報告資訊與目錄</h3>
+        <button
+          id="btn-close-team"
+          type="button"
+          class="p-1.5 rounded-xl text-brand-muted hover:text-brand-ink hover:bg-white transition"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
+        <div>
+  <!-- 總目錄快速跳轉彈窗 -->
+  <div
+    id="team-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-brand-border overflow-hidden animate-card">
+      <div class="px-6 py-4 bg-brand-bg border-b border-brand-border flex items-center justify-between">
+        <h3 class="text-lg font-black text-brand-ink">六大導覽目錄</h3>
+        <button
+          id="btn-close-team"
+          type="button"
+          class="p-1.5 rounded-xl text-brand-muted hover:text-brand-ink hover:bg-white transition"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-brand-muted mb-2.5">點擊分類快速跳轉</h4>
+          <div id="team-toc-list" class="space-y-2">
+            <!-- JS 動態產生快速跳轉目錄 -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 完整收錄《性別與生活期末報告－相思樹組》六大類與各頁簡報內容
+     * 搭配自製文化意象 SVG 圖解，確保離線與各種裝置皆能清晰呈現
+     */
+    const REPORT_DATA = [
+      {
+        id: 'cat-1',
+        number: '01',
+        title: '冷門習俗',
+        shortTitle: '01 冷門習俗',
+        description: '從漁村出海禁忌到地方慶祝生男丁的「吃丁酒」，看見常被忽略的傳統性別界線。',
+        items: [
+          {
+            id: 'item-1-1',
+            title: '女性不能登漁船',
+            subtitle: '漁業信仰與禁忌中的身體界線',
+            summary: '民間認為船頭有神明駐守，女性若上船、坐船首或跨過漁網，易沖犯神明、導致漁獲減少或出海不順。',
+            detail: '在傳統沿海漁村文化中，漁船不只是謀生工具，更被視為有神明（如媽祖、船頭公）護佑的聖潔空間。傳統觀念將女性生理特質與「不潔」或「沖犯」連結，因此衍生出女性不得登船、不得坐船頭、甚至不能跨過曬在岸邊的漁網等禁忌，使女性在漁業生產現場被排除於海上勞動之外。',
+            source: '簡報單元：01 冷門習俗－女性不能登漁船',
+            reflection: '當神明信仰與生產禁忌結合時，為什麼受限制的往往是女性的身體與空間移動？',
+            svgType: 'boat'
+          },
+          {
+            id: 'item-1-2',
+            title: '吃丁酒（新丁會與丁燈）',
+            subtitle: '生男丁才有的公開還願與分享儀式',
+            summary: '早期只有生下男丁的家庭，才會在年初做大龜粄向神明還願、記入「新丁會」名冊並懸掛丁燈，煮麻油雞酒請鄉親「吃福、食平安」。',
+            detail: '「丁」在傳統社會指的就是男丁。早期家中有添男丁者，需在正月向神明還願、懸掛「丁燈」、將名字記入「新丁會」名冊，並把祭品煮成麻油雞酒（丁酒）分送鄉親與信眾享用，象徵「吃福、食平安」，把添丁發財的好運分給大家；相對地，生女兒通常沒有這類公開慶祝儀式。',
+            source: '圖片來源：陳孟宏（丁燈）、國家文化記憶庫',
+            reflection: '現在許多地方的新丁粄節已逐漸改為「生男生女都慶祝」，你覺得這樣的轉變有什麼意義？',
+            svgType: 'lantern'
+          }
+        ]
+      },
+      {
+        id: 'cat-2',
+        number: '02',
+        title: '常見習俗',
+        shortTitle: '02 常見習俗',
+        description: '藏在親戚稱謂、喜帖紅包與彌月禮盒裡的日常細節，看似習慣成自然，卻悄悄定義了內與外。',
+        items: [
+          {
+            id: 'item-2-1',
+            title: '內外之分（外公、外婆、外孫）',
+            subtitle: '稱謂裡的宗族內外邊界',
+            summary: '傳統正式稱謂中，母系長輩與後代常冠上「外」字，無形中把女性原生家庭歸類為「外家」。',
+            detail: '在父系宗族觀念下，父親這邊的親屬是「內」（如祖父、祖母、孫子），而母親原生家庭的親屬則被加上「外」字，稱作外公、外婆、外孫、外甥。這個「外」字反映出女性出嫁後即被視為「外人」，其原生家庭也成了「外家」。',
+            source: '簡報單元：02 常見卻易忽略之習俗－內外之分',
+            reflection: '日常生活中我們每天都在叫「外公、外婆」，你有沒有想過這個「外」字原本代表誰的視角？',
+            svgType: 'family'
+          },
+          {
+            id: 'item-2-2',
+            title: '文書稱謂（闔家、全家福、暨夫人）',
+            subtitle: '社交文書裡被省略的女性名字',
+            summary: '寄送喜帖、包紅包或寫信給已婚家庭時，常習慣只寫男方姓名，後面加上「闔家」、「全家福」或「暨夫人」。',
+            detail: '在婚喪喜慶的請帖、紅包袋或正式信函上，收件人欄位往往只出現男性戶長的完整姓名，女性配偶則被濃縮成「暨夫人」或直接被包進「闔家」、「全家福」之中。女性本人的名字在公開社交文書裡就這樣自然地被隱形了。',
+            source: '簡報單元：02 常見卻易忽略之習俗－文書',
+            reflection: '如果是寄給朋友夫妻的喜帖，並列寫出兩個人的名字會不會更有尊重感？',
+            svgType: 'envelope'
+          },
+          {
+            id: 'item-2-3',
+            title: '彌月送禮（油飯雞腿 vs. 蛋糕甜品）',
+            subtitle: '從新生兒禮盒開始的性別刻板印象',
+            summary: '「生男送油飯配雞腿、生女送蛋糕或甜品」，背後隱含將男孩與陽剛主食連結、女孩與甜美點心連結的刻板印象。',
+            detail: '傳統彌月習俗中，生男孩多半送鹹香飽足的油飯搭配大雞腿（甚至帶有男性生殖意象與傳宗接代的象徵），生女孩則送西式蛋糕或甜品。這種區分在無形中替剛出生的孩子貼上「男孩＝陽剛、主食、厚實」、「女孩＝甜美、點心、柔順」的標籤。',
+            source: '簡報單元：02 常見卻易忽略之習俗－彌月送禮',
+            reflection: '現在越來越多爸媽依照「自己喜歡吃什麼」來選彌月禮，你比較喜歡收到油飯還是蛋糕？',
+            svgType: 'gift'
+          }
+        ]
+      },
+      {
+        id: 'cat-3',
+        number: '03',
+        title: '傳統語言與俗諺',
+        shortTitle: '03 語言與俗諺',
+        description: '語言是文化的載體，許多流傳已久的俗諺，直接反映了傳統社會對男女截然不同的價值期待。',
+        items: [
+          {
+            id: 'item-3-1',
+            title: '「嫁出去的女兒，潑出去的水」',
+            subtitle: '婚後歸屬感的單向切割',
+            summary: '將女性嫁人比喻成潑出去的水，暗示女兒婚後不再屬於原生家庭。',
+            detail: '水一旦潑出去就收不回來，這句俗諺把女性的婚姻比作徹底脫離原生家庭的單向過程。在傳統觀念裡，女兒出嫁後就成了「別人家的人」，不僅不再享有原生家庭的資源與繼承權，連回家都需要挑特定日子。',
+            source: '簡報單元：03 傳統語言與俗諺',
+            reflection: '為什麼男性結婚叫「娶媳婦」（家裡多一個人），女性結婚卻被形容成「潑出去的水」？',
+            svgType: 'water'
+          },
+          {
+            id: 'item-3-2',
+            title: '「重男輕女」',
+            subtitle: '資源分配與傳宗接代的價值排序',
+            summary: '該觀念認為男性各方面皆較女性重要，直接反映傳統社會對男性與女性不同的價值判斷。',
+            detail: '在農業與宗法社會中，男性被視為主要勞動力與延續香火的唯一管道，因此從教育機會、家產分配到家庭地位，男性往往享有優先權，女性則常被要求退讓或犧牲以成全兄弟。',
+            source: '簡報單元：03 傳統語言與俗諺',
+            reflection: '在現代家庭中，「重男輕女」是否還以更隱微的方式存在（例如對家務或照顧長輩的期待）？',
+            svgType: 'scale'
+          },
+          {
+            id: 'item-3-3',
+            title: '「女子無才便是德」',
+            subtitle: '對女性知識與公共參與的壓抑',
+            summary: '認為女性不需要有太多知識或才能，安分守己才是美德。',
+            detail: '這句話將女性的「德行」與「無才」綁在一起，主張女性只要相夫教子、順從家庭安排即可，不需要讀太多書或展現才華，進而合理化了過去女性受教權與公共空間被剝奪的現象。',
+            source: '簡報單元：03 傳統語言與俗諺',
+            reflection: '當一個社會不鼓勵某個群體擁有知識與才能時，真正受惠的是誰？',
+            svgType: 'scroll'
+          },
+          {
+            id: 'item-3-4',
+            title: '「三姑六婆」',
+            subtitle: '將女性社交與對話汙名化的詞彙',
+            summary: '傳統用語常帶有貶義，將女性的社交、議論或介入他人事務描繪成負面行為。',
+            detail: '「三姑六婆」原指古代幾種從事宗教、醫療或媒妁職業的女性，後來逐漸演變成專門用來嘲諷女性愛說閒話、愛管閒事的貶義詞。同樣是聊天與交流情報，男性聚談常被看作「談天下事」，女性聚在一起卻容易被貼上「三姑六婆」的標籤。',
+            source: '簡報單元：03 傳統語言與俗諺',
+            reflection: '我們平時在形容愛聊天或八卦的人時，是不是也常不自覺使用帶有女性意象的詞彙？',
+            svgType: 'chat'
+          }
+        ]
+      },
+      {
+        id: 'cat-4',
+        number: '04',
+        title: '過年與節慶習俗',
+        shortTitle: '04 過年與節慶',
+        description: '每逢年節團圓與祭祖時刻，廚房裡的忙碌身影與香爐前的站位順序，往往清楚劃出了性別角色。',
+        items: [
+          {
+            id: 'item-4-1',
+            title: '年夜飯由女性準備',
+            subtitle: '團圓飯背後的無酬家務分工',
+            summary: '過年期間，女性通常負責採買、煮飯、洗碗及招待親戚，男性則較少被要求承擔同等家務。',
+            detail: '過年對許多人來說是放鬆休假的假期，但對傳統家庭中的女性（尤其是媳婦）而言，卻是一連串採買年貨、備料、掌廚、端菜與善後洗碗的勞動高峰，男性則多半在客廳聊天休息，呈現明顯的家務性別分工。',
+            source: '簡報單元：04 過年與節慶習俗－年夜飯由女性準備',
+            reflection: '你們家的年夜飯是誰在忙進忙出？現在有沒有改成訂年菜或大家一起分擔？',
+            svgType: 'dinner'
+          },
+          {
+            id: 'item-4-2',
+            title: '初二回娘家',
+            subtitle: '為什麼回家需要等到大年初二？',
+            summary: '已婚女性通常在大年初二回娘家，反映傳統上女性婚後以夫家為主要家庭歸屬。',
+            detail: '傳統習俗認為除夕與大年初一必須留在夫家祭祖、侍奉公婆，甚至流傳「初一不能回娘家，否則會把娘家吃窮」的禁忌，因此已婚女性必須等到初二才能「做客」般地回娘家。這背後的邏輯正是女性婚後已屬於夫家。',
+            source: '簡報單元：04 過年與節慶習俗－初二回娘家',
+            reflection: '如果除夕夜想回自己爸媽家吃團圓飯，為什麼在傳統習俗裡會變得這麼困難？',
+            svgType: 'home'
+          },
+          {
+            id: 'item-4-3',
+            title: '清明掃墓與祭祖',
+            subtitle: '香爐前的宗族繼承權與性別排除',
+            summary: '傳統祭祀工作多由男性代表家族進行，女性被排除在祭祀之外；祭祖時女性不能上香或參與主祭。',
+            detail: '在傳統宗族祭祀規範中，祖先香火被認為只能由同姓男丁延續，因此清明掃墓或宗祠祭祖時，主祭、捧斗與上香等核心儀式多由男性擔任，已婚或未婚女性往往只能站在後方或負責準備供品，無法代表家族主祭。',
+            source: '簡報單元：04 過年與節慶習俗－清明掃墓與祭祖',
+            reflection: '準備供品的是女性，但正式祭拜時卻不能上香主祭，這種分工反映了什麼樣的宗族觀念？',
+            svgType: 'incense'
+          }
+        ]
+      },
+      {
+        id: 'cat-5',
+        number: '05',
+        title: '喪葬習俗',
+        shortTitle: '05 喪葬習俗',
+        description: '從生前婚姻狀態到身後牌位與墓碑姓名，傳統喪葬禮俗深刻反映了一個人如何被宗族接納。',
+        items: [
+          {
+            id: 'item-5-1',
+            title: '未婚女性與姑娘廟信仰',
+            subtitle: '進不了祖先牌位的「無主」魂魄',
+            summary: '無婚配的女性不能接受家族祭祀，衍伸出姑娘廟等等陰廟信仰，例如：台北蘇姑娘廟（蘇善堂）。',
+            detail: '傳統父系社會認為女性必須出嫁後才能入夫家祖先牌位受香火供奉；若女性未婚即過世，娘家祖先牌位往往不收留（俗稱「姑婆不入廳」），因而衍生出「冥婚」或建「姑娘廟」（如台北蘇姑娘廟／蘇善堂）來安頓未婚女性神靈的特殊民間信仰。',
+            source: '圖片來源：國家文化記憶庫2.0線上策展平台（時空旅行社）',
+            reflection: '同樣都是家庭的一份子，為什麼未婚男性可以入家譜牌位，未婚女性卻需要另外建廟供奉？',
+            svgType: 'temple_lady'
+          },
+          {
+            id: 'item-5-2',
+            title: '哭路頭',
+            subtitle: '用公開哀哭證明孝順的禮俗展演',
+            summary: '喪葬習俗中，已出嫁的女性要以哭路頭（從娘家附近邊哭邊步行到喪家）的方式，表現出自己的孝順。',
+            detail: '「哭路頭」（亦稱哭頭路）是指父母過世奔喪時，已出嫁的女兒在距離娘家（喪家）還有一段路程時就必須開始放聲哭泣、一路跪爬或步行進靈堂，藉此向親友鄰里展現自己的哀痛與孝心，若哭得不夠大聲甚至可能被議論。',
+            source: '圖片來源：截自《花甲男孩轉大人》劇照意象',
+            reflection: '這項習俗反映出社會對「出嫁女兒」在孝道表現上有什麼特別的期待與壓力？',
+            svgType: 'cry'
+          },
+          {
+            id: 'item-5-3',
+            title: '墓碑上的冠夫姓姓名',
+            subtitle: '連身後名字都附屬於夫家的印記',
+            summary: '女性過去除了生前被冠夫姓，在墓碑上的姓名亦同。',
+            detail: '檢視傳統墓碑刻字可以發現，女性往生者的姓名上方往往冠有丈夫的姓氏（例如「陳林氏」），甚至僅留下姓氏而沒有本名，象徵女性從生前到身後都隸屬於夫家宗族體系之中。',
+            source: '圖片來源：陳孟宏實地拍攝記錄',
+            reflection: '當一個人的本名在墓碑上被縮寫成「某某氏」時，我們還看得見她原本的樣子嗎？',
+            svgType: 'tombstone'
+          }
+        ]
+      },
+      {
+        id: 'cat-6',
+        number: '06',
+        title: '宮廟意象',
+        shortTitle: '06 宮廟意象',
+        description: '走進廟宇抬頭看神像、低頭看石獅，石雕與神像高度裡也悄悄藏著傳統男尊女卑的視覺符號。',
+        items: [
+          {
+            id: 'item-6-1',
+            title: '宮廟石獅子的公母之分',
+            subtitle: '公獅帶錢、母獅帶子，以及早期母獅閉口',
+            summary: '宮廟中的石獅子分公母，公獅帶錢，母獅帶子。早期母獅採閉口做法，近代雖取消閉口，但仍以帶小石獅來分辨。',
+            detail: '觀察傳統廟宇門前的石獅子（如新竹長和宮外媽祖廟），左側公獅通常腳踩繡球或古錢，象徵掌管財富與權力；右側母獅則撫弄小石獅，象徵育兒與繁衍。此外，早期母獅常雕成「閉口」造型，呼應傳統對女性「少開口、守本分」的期待，近代石獅才逐漸改為同樣張口。',
+            source: '圖片來源：台灣寺廟神像藝術-Didito TU、新竹長和宮（外媽祖廟）',
+            reflection: '「公獅帶錢、母獅帶子」加上早期母獅閉口，是不是剛好對應了「男主外、女主內」的分工？',
+            svgType: 'lion'
+          },
+          {
+            id: 'item-6-2',
+            title: '土地公與土地婆的神像高度',
+            subtitle: '底座特別墊高的微妙高低差',
+            summary: '新竹東門保福德祠中，土地公的神像底座特別墊高於土地婆。',
+            detail: '在部分傳統廟宇（如新竹東門保福德祠）的神龕配置裡，同為夫妻神祇的土地公與土地婆並坐時，土地公的座椅或底座會特別墊高一截，使神像整體高度高於身旁的土地婆，透過空間高度差呈現傳統「夫為妻綱、男尊女卑」的秩序。',
+            source: '圖片來源：中評社 盧誠輝攝（新竹東門保福德祠）',
+            reflection: '下次去廟裡拜拜時，不妨也觀察看看左右神像的大小與高度有沒有不一樣！',
+            svgType: 'deity'
+          }
+        ]
+      }
+    ];
+
+    // 狀態管理
+    let currentCatIndex = 0;
+    let currentModalItem = null; // { catIndex, itemIndex }
+    const visitedIds = new Set();
+    const userReactions = {}; // itemId -> reaction text
+
+    const totalItemsCount = REPORT_DATA.reduce((sum, cat) => sum + cat.items.length, 0);
+
+    // 產生對應主題的精緻文化插畫 SVG (避免外部圖片失效，兼具PPT視覺感)
+    function getIllustrationSVG(type) {
+      const commonWrap = (inner, bg = '#F6EFE6') => `
+        <div class="w-full h-44 sm:h-52 flex items-center justify-center relative overflow-hidden" style="background:${bg};">
+          ${inner}
+        </div>
+      `;
+
+      switch (type) {
+        case 'boat':
+          return commonWrap(`
+            <svg viewBox="0 0 320 160" class="w-full h-full max-w-xs">
+              <path d="M0 125 Q40 115 80 125 T160 125 T240 125 T320 125 L320 160 L0 160 Z" fill="#93C5FD" opacity="0.55"/>
+              <path d="M0 135 Q40 127 80 135 T160 135 T240 135 T320 135 L320 160 L0 160 Z" fill="#3B82F6" opacity="0.45"/>
+              <path d="M55 110 L250 110 L225 132 L78 132 Z" fill="#8B5A2B"/>
+              <path d="M235 110 L268 92 L250 110 Z" fill="#B84A39"/>
+              <rect x="148" y="42" width="6" height="68" fill="#5C3A21"/>
+              <polygon points="154,46 218,86 154,96" fill="#FAF7F2" stroke="#C49A45" stroke-width="2"/>
+              <circle cx="255" cy="66" r="16" fill="#FEE2E2" stroke="#B84A39" stroke-width="2.5"/>
+              <line x1="244" y1="55" x2="266" y2="77" stroke="#B84A39" stroke-width="2.5"/>
+              <text x="160" y="26" text-anchor="middle" font-size="12" font-weight="bold" fill="#6E6259">船頭神明駐守 × 漁網禁忌</text>
+            </svg>
+          `, '#EFF6FF');
+
+        case 'lantern':
+          return commonWrap(`
+            <svg viewBox="0 0 320 160" class="w-full h-full max-w-xs">
+              <line x1="30" y1="22" x2="290" y2="22" stroke="#8B5A2B" stroke-width="3"/>
+              <g transform="translate(105,22)">
+                <line x1="0" y1="0" x2="0" y2="16" stroke="#C49A45" stroke-width="2"/>
+                <rect x="-24" y="16" width="48" height="68" rx="22" fill="#B84A39"/>
+                <rect x="-14" y="12" width="28" height="6" rx="2" fill="#C49A45"/>
+                <rect x="-14" y="84" width="28" height="6" rx="2" fill="#C49A45"/>
+                <text x="0" y="56" text-anchor="middle" font-size="22" font-weight="900" fill="#FDE68A">丁</text>
+                <line x1="0" y1="90" x2="0" y2="112" stroke="#B84A39" stroke-width="2"/>
+              </g>
+              <g transform="translate(215,22)">
+                <line x1="0" y1="0" x2="0" y2="16" stroke="#C49A45" stroke-width="2"/>
+                <rect x="-24" y="16" width="48" height="68" rx="22" fill="#D97706"/>
+                <rect x="-14" y="12" width="28" height="6" rx="2" fill="#78350F"/>
+                <rect x="-14" y="84" width="28" height="6" rx="2" fill="#78350F"/>
+                <text x="0" y="56" text-anchor="middle" font-size="20" font-weight="900" fill="#FEF3C7">福</text>
+                <line x1="0" y1="90" x2="0" y2="112" stroke="#D97706" stroke-width="2"/>
+              </g>
+              <text x="160" y="148" text-anchor="middle" font-size="11" font-weight="bold" fill="#78350F">懸掛丁燈・新丁會・麻油雞酒食平安</text>
+            </svg>
+          `, '#FEF3C7');
+
+        case 'family':
+          return commonWrap(`
+            <svg viewBox="0 0 320 160" class="w-full h-full max-w-xs">
+              <circle cx="110" cy="80" r="48" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2"/>
+              <text x="110" y="74" text-anchor="middle" font-size="14" font-weight="900" fill="#3730A3">父系宗族</text>
+              <text x="110" y="94" text-anchor="middle" font-size="11" fill="#4338CA">祖父・祖母・孫</text>
+              <circle cx="215" cy="80" r="44" fill="#FCE7F3" stroke="#DB2777" stroke-width="2" stroke-dasharray="5 3"/>
+              <text x="215" y="74" text-anchor="middle" font-size="14" font-weight="900" fill="#9D174D">母系「外」家</text>
+              <text x="215" y="94" text-anchor="middle" font-size="11" fill="#BE185D">外公・外婆・外孫</text>
+            </svg>
+          `, '#F8FAFC');
+
+        case 'envelope':
+          return commonWrap(`
+            <svg viewBox="0 0 320 160" class="w-full h-full max-w-xs">
+              <rect x="65" y="24" width="190" height="112" rx="12" fill="#DC2626"/>
+              <rect x="132" y="36" width="56" height="88" rx="6" fill="#FEF2F2"/>
+              <text x="160" y="64" text-anchor="middle" font-size="13" font-weight="900" fill="#991B1B">王大明</text>
+              <text x="160" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="#B91C1C">暨夫人</text>
+              <text x="160" y="108" text-anchor="middle" font-size="11" fill="#7F1D1D">闔家 敬邀</text>
+              <text x="160" y="150" text-anchor="middle" font-size="11" font-weight="bold" fill="#7F1D1D">社交文書中常被省略的女性本名</text>
+            </svg>
+          `, '#FEF2F2');
+
+        case 'gift':
+          return commonWrap(`
+            <svg viewBox="0 0 320 160" class="w-full h-full max-w-xs">
+              <rect x="42" y="34" width="104" height="88" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+              <text x="94" y="68" text-anchor="middle" font-size="24">🍗</text>
+              <text x="94" y="92" text-anchor="middle" font-size="13" font-weight="900" fill="#92400E">油飯＋雞腿</text>
+              <text x="94" y="110" text-anchor="middle" font-size="10" fill="#B45309">生男：陽剛・主食</text>
+
+              <rect x="174" y="34" width="104" height="88" rx="14" fill="#FCE7F3" stroke="#DB2777" stroke-width="2"/>
+              <text x="226" y="68" text-anchor="middle" font-size="24">🍰</text>
+              <text x="226" y="92" text-anchor="middle" font-size="13" font-weight="900" fill="#9D174D">蛋糕＋甜品</text>
+              <text x="226" y="110" text-anchor="middle" font-size="10" fill="#BE185D">生女：甜美・點心</text>
+            </svg>
+          `, '#FFFBEB');
+
+        case 'water':
+          return commonWrap(`
+            <svg viewBox="0 0 320 160" class="w-full h-full max-w-xs">
+              <rect x="48" y="45" width="44" height="54" rx="6" fill="#94A3B8" transform="rotate(-25 70 72)"/>
+              <path d="M98 76 Q155 72 195 112 Q225 130 265 124" fill="none" stroke="#0284C7" stroke-width="8" stroke-linecap="round"/>
+              <path d="M110 92 Q150 94 176 125" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+              <text x="160" y="34" text-anchor="middle" font-size="13" font-weight="900" fill="#0369A1">「嫁出去的女兒，潑出去的水」</text>
+              <text x="160" y="148" text-anchor="middle" font-size="11" fill="#475569">暗示婚後不再屬於原生家庭</text>
+            </svg>
+          `, '#F0F9FF');
+
+        case 'scale':
+          return commonWrap(`
+            <svg viewBox="0 0 320 160" class="w-full h-full max-w-xs">
+              <polygon points="160,130 144,145 176,145" fill="#78350F"/>
+              <rect x="157" y="42" width="6" height="90" fill="#78350F"/>
+              <line x1="85" y1="68" x2="235" y2="44" stroke="#B84A39" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="85" cy="84" r="22" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+              <text x="85" y="89" text-anchor="middle" font-size="14" font-weight="900" fill="#1E40AF">男</text>
+              <circle cx="235" cy="60" r="18" fill="#FCE7F3" stroke="#BE185D" stroke-width="2"/>
+              <text x="235" y="65" text-anchor="middle" font-size="13" font-weight="900" fill="#9D174D">女</text>
+              <text x="160" y="24" text-anchor="middle" font-size="13" font-weight="900" fill="#78350F">「重男輕女」價值失衡</text>
+            </svg>
+          `, '#FFF7ED');
+
+        case 'scroll':
+          return commonWrap(`
+            <svg viewBox="0 0 320 160" class="w-full h-full max-w-xs">
+              <rect x="70" y="32" width="180" height="96" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+              <rect x="60" y="28" width="14" height="104" rx="5" fill="#92400E"/>
+              <rect x="246" y="28" width="14" height="104" rx="5" fill="#92400E"/>
+              <text x="160" y="74" text-anchor="middle" font-size="16" font-weight="900" fill="#78350F">「女子無才便是德」</text>
+              <text x="160" y="100" text-anchor="middle" font-size="11" fill="#92400E">將順從與無才等同於女性美德</text>
+            </svg>
+          `, '#FEFCE8');
+
+        case 'chat':
+          return commonWrap(`
+            <svg viewBox="0 0 320 160" class="w-full h-full max-w-xs">
+              <rect x="52" y="34" width="110" height="50" rx="16" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+              <text x="107" y="64" text-anchor="middle" font-size="14" font-weight="900" fill="#991B1B">「三姑六婆」</text>
+              <rect x="148" y="76" width="122" height="50" rx="16" fill="#F3E8FF" stroke="#7E22CE" stroke-width="2"/>
+              <text x="209" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#6B21A8">女性社交被貶義化</text>
+            </svg>
+          `, '#FDF4FF');
+
+        case 'dinner':
+          return commonWrap(`
+            <svg viewBox="0 0 320 160" class="w-full h-full max-w-xs">
+              <circle cx="160" cy="84" r="50" fill="#FEE2E2" stroke="#B84A39" stroke-width="3"/>
+              <circle cx="160" cy="84" r="32" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+              <text x="160" y="89" text-anchor="middle" font-size="14" font-weight="900" fill="#991B1B">年夜飯</text>
+              <text x="160" y="22" text-anchor="middle" font-size="12" font-weight="bold" fill="#7F1D1D">採買・備料・掌廚・洗碗的性別分工</text>
+            </svg>
+          `, '#FFF1F2');
+
+        case 'home':
+          return commonWrap(`
+            <svg viewBox="0 0 320 160" class="w-full h-full max-w-xs">
+              <polygon points="160,26 95,74 225,74" fill="#B84A39"/>
+              <rect x="112" y="74" width="96" height="58" fill="#FEF3C7" stroke="#B84A39" stroke-width="2"/>
+              <rect x="146" y="96" width="28" height="36" fill="#D97706"/>
+              <text x="160" y="62" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">大年初二回娘家</text>
+              <text x="160" y="148" text-anchor="middle" font-size="11" fill="#78350F">反映婚後以夫家為主要歸屬</text>
+            </svg>
+          `, '#FFFBEB');
+
+        case 'incense':
+          return commonWrap(`
+            <svg viewBox="0 0 320 160" class="w-full h-full max-w-xs">
+              <rect x="115" y="92" width="90" height="42" rx="10" fill="#D97706"/>
+              <line x1="145" y1="92" x2="140" y2="46" stroke="#B84A39" stroke-width="3"/>
+              <line x1="160" y1="92" x2="160" y2="42" stroke="#B84A39" stroke-width="3"/>
+              <line x1="175" y1="92" x2="180" y2="46" stroke="#B84A39" stroke-width="3"/>
+              <circle cx="140" cy="43" r="3" fill="#EF4444"/>
+              <circle cx="160" cy="39" r="3" fill="#EF4444"/>
+              <circle cx="180" cy="43" r="3" fill="#EF4444"/>
+              <text x="160" y="24" text-anchor="middle" font-size="12" font-weight="bold" fill="#78350F">清明祭祖：傳統男性主祭、女性排除在外</text>
+            </svg>
+          `, '#FEF3C7');
+
+        case 'temple_lady':
+          return commonWrap(`
+            <svg viewBox="0 0 320 160" class="w-full h-full max-w-xs">
+              <path d="M80 68 Q160 22 240 68 Z" fill="#991B1B"/>
+              <rect x="102" y="68" width="116" height="64" fill="#FEF2F2" stroke="#991B1B" stroke-width="2"/>
+              <rect x="132" y="46" width="56" height="20" rx="4" fill="#FDE68A" stroke="#92400E" stroke-width="1.5"/>
+              <text x="160" y="60" text-anchor="middle" font-size="11" font-weight="900" fill="#78350F">姑娘廟</text>
+              <text x="160" y="104" text-anchor="middle" font-size="11" font-weight="bold" fill="#991B1B">未婚女性不入家族牌位</text>
+              <text x="160" y="120" text-anchor="middle" font-size="10" fill="#7F1D1D">衍生陰廟信仰（如台北蘇善堂）</text>
+            </svg>
+          `, '#FEF2F2');
+
+        case 'cry':
+          return commonWrap(`
+            <svg viewBox="0 0 320 160" class="w-full h-full max-w-xs">
+              <path d="M40 120 Q120 90 180 115 T280 95" fill="none" stroke="#94A3B8" stroke-width="10" stroke-linecap="round"/>
+              <text x="160" y="54" text-anchor="middle" font-size="16" font-weight="900" fill="#334155">「哭路頭」禮俗</text>
+              <text x="160" y="80" text-anchor="middle" font-size="11" fill="#475569">出嫁女兒從娘家附近邊哭邊步行至喪家</text>
+              <text x="160" y="144" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">以公開哭泣展演孝道</text>
+            </svg>
+          `, '#F1F5F9');
+
+        case 'tombstone':
+          return commonWrap(`
+            <svg viewBox="0 0 320 160" class="w-full h-full max-w-xs">
+              <rect x="95" y="124" width="130" height="16" rx="4" fill="#64748B"/>
+              <path d="M115 124 L115 44 Q160 24 205 44 L205 124 Z" fill="#CBD5E1" stroke="#475569" stroke-width="2"/>
+              <text x="160" y="68" text-anchor="middle" font-size="13" font-weight="900" fill="#1E293B">顯妣 冠夫姓</text>
+              <text x="160" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">○○氏 之墓</text>
+              <text x="160" y="152" text-anchor="middle" font-size="11" fill="#475569">生前冠夫姓，身後墓碑姓名亦同</text>
+            </svg>
+          `, '#F8FAFC');
+
+        case 'lion':
+          return commonWrap(`
+            <svg viewBox="0 0 320 160" class="w-full h-full max-w-xs">
+              <rect x="44" y="34" width="104" height="92" rx="14" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+              <text x="96" y="66" text-anchor="middle" font-size="22">🦁💰</text>
+              <text x="96" y="90" text-anchor="middle" font-size="13" font-weight="900" fill="#78350F">公獅帶錢</text>
+              <text x="96" y="110" text-anchor="middle" font-size="10" fill="#92400E">張口・掌財權</text>
+
+              <rect x="172" y="34" width="104" height="92" rx="14" fill="#FCE7F3" stroke="#9D174D" stroke-width="2"/>
+              <text x="224" y="66" text-anchor="middle" font-size="22">🦁🐾</text>
+              <text x="224" y="90" text-anchor="middle" font-size="13" font-weight="900" fill="#831843">母獅帶子</text>
+              <text x="224" y="110" text-anchor="middle" font-size="10" fill="#9D174D">早期閉口・育幼</text>
+            </svg>
+          `, '#FFFBEB');
+
+        case 'deity':
+        default:
+          return commonWrap(`
+            <svg viewBox="0 0 320 160" class="w-full h-full max-w-xs">
+              <rect x="74" y="98" width="72" height="34" rx="6" fill="#B45309"/>
+              <rect x="86" y="42" width="48" height="56" rx="12" fill="#FDE68A" stroke="#92400E" stroke-width="2"/>
+              <text x="110" y="74" text-anchor="middle" font-size="13" font-weight="900" fill="#78350F">土地公</text>
+
+              <rect x="174" y="114" width="72" height="18" rx="6" fill="#D97706"/>
+              <rect x="186" y="58" width="48" height="56" rx="12" fill="#FCE7F3" stroke="#9D174D" stroke-width="2"/>
+              <text x="210" y="90" text-anchor="middle" font-size="13" font-weight="900" fill="#831843">土地婆</text>
+
+              <text x="160" y="24" text-anchor="middle" font-size="11" font-weight="bold" fill="#78350F">新竹東門保福德祠：土地公底座特別墊高</text>
+            </svg>
+          `, '#FEF3C7');
+      }
+    }
+
+    // 渲染頂部六大分類分頁
+    function renderCategoryTabs() {
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = REPORT_DATA.map((cat, idx) => {
+        const isActive = idx === currentCatIndex;
+        const catReadCount = cat.items.filter(item => visitedIds.has(item.id)).length;
+        const isAllCatRead = catReadCount === cat.items.length;
+
+        return `
+          <button
+            type="button"
+            onclick="selectCategory(${idx})"
+            class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition border ${
+              isActive
+                ? 'bg-brand-accent text-white border-brand-accent shadow-sm'
+                : 'bg-white text-brand-ink border-brand-border hover:bg-brand-goldSoft'
+            }"
+          >
+            <span>${cat.shortTitle}</span>
+            <span class="px-1.5 py-0.5 rounded-full text-[10px] ${
+              isActive
+                ? 'bg-white/20 text-white'
+                : isAllCatRead
+                ? 'bg-emerald-100 text-emerald-700'
+                : 'bg-brand-bg text-brand-muted'
+            }">
+              ${catReadCount}/${cat.items.length}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // 渲染當前分類橫幅與內容卡片
+    function renderCurrentCategory() {
+      const cat = REPORT_DATA[currentCatIndex];
+      document.getElementById('banner-number').textContent = cat.number;
+      document.getElementById('banner-title').textContent = cat.title;
+      document.getElementById('banner-desc').textContent = cat.description;
+      document.getElementById('banner-count').textContent = `共 ${cat.items.length} 則內容`;
+
+      const grid = document.getElementById('cards-grid');
+      grid.innerHTML = cat.items.map((item, itemIdx) => {
+        const isVisited = visitedIds.has(item.id);
+        const reaction = userReactions[item.id];
+
+        return `
+          <article
+            onclick="openItemModal(${currentCatIndex}, ${itemIdx})"
+            class="group cursor-pointer bg-white rounded-3xl border border-brand-border overflow-hidden shadow-sm hover:shadow-md hover:border-brand-accent/60 transition flex flex-col animate-card"
+            style="animation-delay: ${itemIdx * 60}ms"
+          >
+            <div class="relative">
+              ${getIllustrationSVG(item.svgType)}
+              <div class="absolute top-3 right-3 flex items-center gap-1.5">
+                ${
+                  isVisited
+                    ? '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-600 text-white shadow-xs">✓ 已看過</span>'
+                    : '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/90 text-brand-ink border border-brand-border shadow-xs">點擊展開</span>'
+                }
+              </div>
+            </div>
+
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <p class="text-xs font-bold text-brand-accent">${item.subtitle}</p>
+                <h3 class="text-lg sm:text-xl font-black text-brand-ink mt-1 group-hover:text-brand-accent transition">
+                  ${item.title}
+                </h3>
+                <p class="text-sm text-brand-muted mt-2.5 leading-relaxed line-clamp-3">
+                  ${item.summary}
+                </p>
+              </div>
+
+              <div class="mt-4 pt-3.5 border-t border-brand-border/70 flex items-center justify-between">
+                <span class="text-xs font-medium text-brand-muted">
+                  ${reaction ? `你的回饋：${reaction}` : '點進去看完整圖文與反思'}
+                </span>
+                <span class="inline-flex items-center gap-1 text-xs font-bold text-brand-accent group-hover:translate-x-0.5 transition">
+                  查看詳情 →
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // 更新底部導覽按鈕狀態
+      document.getElementById('footer-indicator').textContent = `第 ${currentCatIndex + 1} / ${REPORT_DATA.length} 大類`;
+      document.getElementById('btn-prev-cat').disabled = currentCatIndex === 0;
+      document.getElementById('btn-next-cat').disabled = currentCatIndex === REPORT_DATA.length - 1;
+    }
+
+    // 更新整體自主探索進度
+    function updateProgressUI() {
+      const count = visitedIds.size;
+      const pct = Math.round((count / totalItemsCount) * 100);
+      document.getElementById('mobile-progress-text').textContent = `${count} / ${totalItemsCount}`;
+      document.getElementById('desktop-progress-text').textContent = `${count} / ${totalItemsCount} 則已閱`;
+      document.getElementById('desktop-progress-bar').style.width = `${pct}%`;
+    }
+
+    // 切換分類
+    function selectCategory(idx) {
+      currentCatIndex = idx;
+      renderCategoryTabs();
+      renderCurrentCategory();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 開啟單則習俗詳細彈窗
+    function openItemModal(catIdx, itemIdx) {
+      currentModalItem = { catIndex: catIdx, itemIndex: itemIdx };
+      const cat = REPORT_DATA[catIdx];
+      const item = cat.items[itemIdx];
+
+      visitedIds.add(item.id);
+      updateProgressUI();
+      renderCategoryTabs();
+      renderCurrentCategory();
+
+      document.getElementById('modal-cat-badge').textContent = `${cat.number} ${cat.title}`;
+      document.getElementById('modal-visual-box').innerHTML = getIllustrationSVG(item.svgType);
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-subtitle').textContent = item.subtitle;
+      document.getElementById('modal-body').textContent = item.detail;
+
+      const sourceEl = document.getElementById('modal-source');
+      if (item.source) {
+        sourceEl.textContent = item.source;
+        sourceEl.classList.remove('hidden');
+      } else {
+        sourceEl.classList.add('hidden');
+      }
+
+      document.getElementById('modal-reflection').textContent = item.reflection;
+
+      // 處理回饋按鈕狀態
+      const savedReaction = userReactions[item.id];
+      const feedbackEl = document.getElementById('modal-reaction-feedback');
+      document.querySelectorAll('.reaction-btn').forEach(btn => {
+        const val = btn.getAttribute('data-reaction');
+        if (val === savedReaction) {
+          btn.classList.add('bg-brand-accent', 'text-white', 'border-brand-accent');
+          btn.classList.remove('bg-white');
+        } else {
+          btn.classList.remove('bg-brand-accent', 'text-white', 'border-brand-accent');
+          btn.classList.add('bg-white');
+        }
+      });
+
+      if (savedReaction) {
+        feedbackEl.textContent = `已記錄你的想法：「${savedReaction}」`;
+        feedbackEl.classList.remove('hidden');
+      } else {
+        feedbackEl.classList.add('hidden');
+      }
+
+      // 判斷是否有上一則 / 下一則（可跨分類連續瀏覽）
+      const isFirstOverall = catIdx === 0 && itemIdx === 0;
+      const isLastOverall = catIdx === REPORT_DATA.length - 1 && itemIdx === cat.items.length - 1;
+      document.getElementById('btn-modal-prev').disabled = isFirstOverall;
+      document.getElementById('btn-modal-next').disabled = isLastOverall;
+
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeItemModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      currentModalItem = null;
+    }
+
+    // 彈窗內切換上一則 / 下一則
+    function navigateModal(step) {
+      if (!currentModalItem) return;
+      let { catIndex, itemIndex } = currentModalItem;
+      itemIndex += step;
+
+      if (itemIndex < 0) {
+        if (catIndex > 0) {
+          catIndex -= 1;
+          itemIndex = REPORT_DATA[catIndex].items.length - 1;
+        } else {
+          return;
+        }
+      } else if (itemIndex >= REPORT_DATA[catIndex].items.length) {
+        if (catIndex < REPORT_DATA.length - 1) {
+          catIndex += 1;
+          itemIndex = 0;
+        } else {
+          return;
+        }
+      }
+
+      currentCatIndex = catIndex;
+      openItemModal(catIndex, itemIndex);
+    }
+
+    // 渲染總目錄清單
+    function renderTeamTOC() {
+      const list = document.getElementById('team-toc-list');
+      list.innerHTML = REPORT_DATA.map((cat, idx) => `
+        <button
+          type="button"
+          onclick="jumpFromTOC(${idx})"
+          class="w-full text-left p-3 rounded-2xl bg-brand-bg hover:bg-brand-goldSoft border border-brand-border transition flex items-center justify-between"
+        >
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-brand-accent text-white text-xs font-black flex items-center justify-center">
+              ${cat.number}
+            </span>
+            <span class="text-sm font-bold text-brand-ink">${cat.title}</span>
+          </div>
+          <span class="text-xs text-brand-muted">${cat.items.length} 則內容 →</span>
+        </button>
+      `).join('');
+    }
+
+    function jumpFromTOC(idx) {
+      document.getElementById('team-modal').classList.add('hidden');
+      document.getElementById('team-modal').classList.remove('flex');
+      selectCategory(idx);
+    }
+
+    // 事件綁定
+    document.addEventListener('DOMContentLoaded', () => {
+      // 封面「開始探索」與返回封面切換
+      const coverScreen = document.getElementById('cover-screen');
+      const mainApp = document.getElementById('main-app');
+
+      document.getElementById('btn-start-explore').addEventListener('click', () => {
+        coverScreen.classList.add('hidden');
+        mainApp.classList.remove('hidden');
+        mainApp.classList.add('flex');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('btn-back-cover').addEventListener('click', () => {
+        mainApp.classList.add('hidden');
+        mainApp.classList.remove('flex');
+        coverScreen.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      renderCategoryTabs();
+      renderCurrentCategory();
+      updateProgressUI();
+      renderTeamTOC();
+
+      document.getElementById('btn-prev-cat').addEventListener('click', () => {
+        if (currentCatIndex > 0) selectCategory(currentCatIndex - 1);
+      });
+
+      document.getElementById('btn-next-cat').addEventListener('click', () => {
+        if (currentCatIndex < REPORT_DATA.length - 1) selectCategory(currentCatIndex + 1);
+      });
+
+      document.getElementById('btn-close-modal').addEventListener('click', closeItemModal);
+      document.getElementById('btn-modal-done').addEventListener('click', closeItemModal);
+      document.getElementById('btn-modal-prev').addEventListener('click', () => navigateModal(-1));
+      document.getElementById('btn-modal-next').addEventListener('click', () => navigateModal(1));
+
+      // 點擊背景遮罩關閉彈窗
+      document.getElementById('detail-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'detail-modal') closeItemModal();
+      });
+
+      // 回饋貼紙按鈕
+      document.querySelectorAll('.reaction-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!currentModalItem) return;
+          const item = REPORT_DATA[currentModalItem.catIndex].items[currentModalItem.itemIndex];
+          const reaction = btn.getAttribute('data-reaction');
+          userReactions[item.id] = reaction;
+          openItemModal(currentModalItem.catIndex, currentModalItem.itemIndex);
+        });
+      });
+
+      // 組員名單彈窗開關
+      document.getElementById('btn-team-info').addEventListener('click', () => {
+        const tm = document.getElementById('team-modal');
+        tm.classList.remove('hidden');
+        tm.classList.add('flex');
+      });
+
+      document.getElementById('btn-close-team').addEventListener('click', () => {
+        const tm = document.getElementById('team-modal');
+        tm.classList.add('hidden');
+        tm.classList.remove('flex');
+      });
+
+      document.getElementById('team-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'team-modal') {
+          e.target.classList.add('hidden');
+          e.target.classList.remove('flex');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
